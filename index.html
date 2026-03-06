@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordering Food Online</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#ff9966,#ff5e62);
+    margin:0;
+    padding:0;
+}
+
+header{
+    text-align:center;
+    color:white;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    width:80%;
+    max-width:500px;
+    margin:30px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#ff5e62;
+}
+
+.food-item{
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff5e62;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff3b3f;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍔 Ordering Food Online</h1>
+<p>Select your favorite food and place your order</p>
+</header>
+
+<div class="container">
+
+<h2>Menu</h2>
+
+<div class="food-item">
+<input type="checkbox" value="Pizza"> Pizza
+</div>
+
+<div class="food-item">
+<input type="checkbox" value="Burger"> Burger
+</div>
+
+<div class="food-item">
+<input type="checkbox" value="Fried Chicken"> Fried Chicken
+</div>
+
+<div class="food-item">
+<input type="checkbox" value="French Fries"> French Fries
+</div>
+
+<div class="food-item">
+<input type="checkbox" value="Soft Drink"> Soft Drink
+</div>
+
+<br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+function placeOrder(){
+    let foods = document.querySelectorAll('input[type="checkbox"]:checked');
+    let orderList = [];
+
+    foods.forEach(food=>{
+        orderList.push(food.value);
+    });
+
+    if(orderList.length === 0){
+        alert("Please select at least one food item!");
+    }else{
+        alert("Your order: " + orderList.join(", ") + " has been placed successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
